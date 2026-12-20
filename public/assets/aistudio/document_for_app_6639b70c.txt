@@ -1,0 +1,71 @@
+Tên app: Mỗi Tuần Một Điều Luật
+1. Khái quát chung
+Mục đích sử dụng: thay việc làm thủ công bằng tự động hoá làm văn bản ra file word .
+Mô tả khái quát app : Người dùng cung cấp file (tải lên )hướng dẫn văn bản “thực hiện mỗi tuần một điều luật của tháng xx năm xxxx” cho ứng dụng. Ứng dụng phân tích và xử lý dữ liệu dựa theo nguyên tắt quy ước  hướng dẫn để làm ra bản word rồi trả ra cho người dùng tải về .
+2. Yêu cầu chức năng
+App có các tính năng cơ bản người dùng thao tác đó là tải file cung cấp đầu vào là file hoặc là ảnh gửi lên ( có thể tải nhiều ảnh  gửi lên không giới hạn miễn trong phạm khi khả năng ) . Tiếp theo ứng dụng sẽ phân tích vả trả về bản word để người dùng có thể tải về . 
+2.1 FUNC_01: Tải File or Ảnh
+- Mô tả:  Người dùng cung cấp cho app đầu vào file “Hướng dẫn thực hiện mỗi  tuần một điều luật” hoặc bằng các ảnh tải lên của file đó. 
+- Mục đích: giúp cung cấp dữ liệu đầu vào cho app, app đọc và phân tích dữ liệu để có thể hoàn thành công việc
+2.2 FUNC_02 nhập dữ liệu txt đầu vào hoặc chọn tham số có sẵn.
+- Mô tả: App dựa vào dữ liệu file mẫu đầu ra đã được học để xác định chỗ văn bản trong word cần sửa hoặc thay thế, người dùng có thể sửa bằng cách nhập txt hoặc chọn từ mục scroll xổ xuống .
+- Mục đích: Nhằm thay thế thông tin trong văn bản theo dữ kiện đầu vào người dùng cung cấp
+Yêu cầu phi chức năng
+Bảo mật dữ liệu Do đặc thù thông tin nội bộ đơn vị, ứng dụng phải lưu trữ cục bộ (Offline trên máy tính nội bộ hoặc máy chủ nội bộ) hoặc mã hóa dữ liệu tuyệt đối nếu triển khai trên nền tảng đám mây khép kín, hoặc online thì cũng phải đảm bảo an toàn dữ liệu tuyệt đối.
+Hiệu năng & Tốc độThời gian phản hồi khi bấm tìm kiếm hoặc chuyển trang dưới 1 giây. Giao diện tối ưu để chạy mượt mà trên cả máy tính cấu hình cơ bản và điện thoại thông minh.
+Tính dễ sử dụng : Giao diện phong cách quân đội trung đoàn 2 sư đoàn 3 sao vàng,  thiết kế thông minh, tinh gọn dễ sử dụng. đẹp và bắt mắt.
+Đặc tả luồng hoạt động của app
+-	App được học và lưu tham số bản đầu ra mẫu của người dev cung cấp
+-	App sẽ được chỉ định học cách làm ra đầu ra mới như thế nào dựa vào file đầu vào hướng dẫn của người dùng hoặc ảnh người dùng cung cấp. Từ đó xác định các vị trí , dữ liệu, dữ kiện để làm và thay thế văn bản word.
+-	Đầu ra file word cuối cùng đến tay người dùng cũng phải chuẩn định dạng format như bản mẫu đã được học. 
+-	Giao diện chuyên nghiệp , xịn xò.
+ 
+Hiểu và Phương pháp cách làm
+B1. Bạn được học một file word mẫu như sau:
+TIỂU ĐOÀN 2	CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+ĐẠI ĐỘI 8	Độc lập – Tự do – Hạnh phúc
+
+Bắc Ninh, ngày 29 tháng 11 năm 2026
+
+
+NỘI DUNG
+Thực hiện “Mỗi tuần một điều luật”
+(Tuần 1 tháng 12)
+Căn cứ vào công văn số 599/HĐ - TH ngày 16 tháng 4 năm 2013 của Hội đồng phối hợp phổ biến giáo dục pháp luật về triển khai thực hiện mô hình "Mỗi tuần một điều luật" tại đơn vị;
+Căn cứ kế hoạch số 140/KH-HD ngày 18/01/2026 của Sư đoàn về công tác phổ biến, giáo dục pháp luật năm 2026
+Căn cứ vào Hướng dẫn số 782 /HD-TrĐ, ngày 27 tháng 11 năm 2026 của Trung đoàn về thực hiện "Mỗi tuần một điều luật" tháng 12 năm 2026.
+Đại đội 8, tổ chức thực hiện tốt nội dung “Mỗi tuần một điều luật” tuần 1 tháng 12 năm 2026. Tập trung phổ biến giáo dục: Thông tư số 143/TT-BQP ngày 27/12/2023 của bộ quốc phòng về quy định xử lý kỷ luật trong quân đội nhân dân Việt Nam.
+* Thời gian: Từ 30/11/2026 - 06/12/2026.
+* Nội dung:
+Điều 28. Vi phạm các quy định về bảo đảm an toàn
+1. Vi phạm các quy định phòng chống cháy nổ; bảo đảm an toàn trong huấn luyện, công tác, lao động, học tập, sinh hoạt và an toàn giao thông thì bị kỷ luật khiển trách hoặc cảnh cáo.
+2. Nếu vi phạm một trong các trường hợp sau thì bị kỷ luật từ hạ bậc lương, giáng chức, cách chức đến giáng cấp bậc quân hàm
+a) Đã bị xử lý kỷ luật mà còn vi phạm;
+b) Là người có chuyên môn nghiệp vụ hoặc thiếu trách nhiệm trong việc ngăn chặn hậu quả;
+c) Để xảy ra mất an toàn về người, vũ khí, trang bị, phương tiện, tài sản.
+	* Hình thức: Quán triệt tập trung.
+	* Thời gian: 20 giờ 00 ngày 01 tháng 12 năm 2026.
+* Quân số tham gia:      đ/c
+
+NGƯỜI TỔNG HỢP
+CHÍNH TRỊ VIÊN 
+
+
+
+
+Thượng úy Dương Văn Hợi
+
+B2. Ở văn bản trên có các lưu ý như sau: đi lần lượt từ trên xuống dưới những chỗ bôi đỏ txt sẽ được chỉnh sửa thay thế từ nội dung file hướng dẫn cung câp đầu vào còn ngày tháng sẽ được chỉnh sửa theo công thức ấn định như sau: từ 1 file hướng dẫn sẽ có 4 biên bản mỗi tuần một điều luật tương ứng với 4 tuần. tiêu đề ngày văn bản ví dụ “Bắc Ninh, ngày 29 tháng 11 năm 2026” sẽ được ấn định vào chủ nhật tuần trước, ví dụ tuần đầu tiên diễn ra của tháng 12 là từ ngày 30/11 – 06/12 và ấn định ngày là chủ nhật tuần trước là ngày 29. Vì đây là tuần đầu của tháng 12 nên biên bản là tuần 1 tháng 12, và cứ như thế đến hết 4 tuần trong tháng.
+-	Tiếp theo phần thời gian “”Thời gian: 20 giờ 00 ngày 01 tháng 12 năm 2026.” ở dưới “* Hình thức: Quán triệt tập trung.” Thay đổi ngày theo công thức sau: lấy ngày mặc định của văn bản là ngày 29/11 tiến thêm 2 ngày là ngày 01/12 ( tức là vào thứ 3 của tuần đó)
+ Phần nội dung sẽ được app sửa như sau: căn cứ kế hoạc số bao nhiêu ngày bao nhiêu dựa vào file hướng dẫn nằm ngay trên phần I. Mục đích, yêu cầu. vị trí như ảnh cung cấp đầu vào (ảnh cung cấp app học)
+-	Tập trung phổ biến giáo dục: sau phần này sửa sẽ dựa vào bảng II. Nội dung, chương trình, thời gian. Trong đó thời gian cũng đã được cấp cho trước trong bảng, nội dung điều bao nhiêu thì bạn lấy nội dung điều đó thay thế vào, nếu file cung cấp hoặc ảnh cung cấp đầu vào vị thiếu nội dung điều đó bạn có thể kết hợp tính năng research để tìm kiếm bổ sung sao cho đúng và chính xác. Có thể kết hợp cả 2 phương thức so sách sao cho khớp với file hướng dẫn. 
+
+Đầu vào người dùng thao tác 
+Người dùng nhập dữ liệu trước khi tạo ra sản phẩm trả về từ app: 
+Các trường nhập :
+•	Tiểu Đoàn (nhập số)
+•	Đại Đội (Nhập số)
+•	Tỉnh: nhập chữ
+•	Người Tổng Hợp : Chọn “CHÍNH TRỊ VIÊN” ,”CHÍNH TRỊ VIÊN PHÓ”
+•	Tên người ký: nhập txt.
+

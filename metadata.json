@@ -1,0 +1,6 @@
+{
+  "name": "Mỗi Tuần Một Điều Luật",
+  "description": "Ứng dụng tự động hóa soạn thảo 4 biên bản Mỗi tuần một điều luật từ văn bản hướng dẫn cho đơn vị Trung đoàn 2, Sư đoàn 3.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
