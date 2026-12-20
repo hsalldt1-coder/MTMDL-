@@ -62,6 +62,30 @@ interface AnalyzeApiResponse {
   weeks: AnalyzeApiWeek[];
 }
 
+async function readApiJson<T>(res: Response, fallbackError: string): Promise<T> {
+  const rawText = await res.text();
+  const contentType = res.headers.get("content-type") || "";
+  const looksLikeJson =
+    contentType.includes("application/json") ||
+    rawText.trim().startsWith("{") ||
+    rawText.trim().startsWith("[");
+
+  if (!looksLikeJson) {
+    if (res.status === 404 || /the page could not be found/i.test(rawText)) {
+      throw new Error(
+        "Không tìm thấy máy chủ API (/api). Nếu triển khai trên Vercel, vui lòng đẩy kèm thư mục api/ và file vercel.json lên GitHub rồi redeploy."
+      );
+    }
+    throw new Error(`${fallbackError} (Mã phản hồi: ${res.status}).`);
+  }
+
+  try {
+    return JSON.parse(rawText) as T;
+  } catch {
+    throw new Error(fallbackError);
+  }
+}
+
 export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>("workspace");
   const [profile, setProfile] = useState<UnitProfile>(() => loadSavedUnitProfile());
@@ -127,7 +151,10 @@ export default function App() {
       const res = await fetch(
         forceRefresh ? "/api/military-news?force=true" : "/api/military-news"
       );
-      const data = (await res.json()) as MilitaryNewsDigest & { error?: string };
+      const data = await readApiJson<MilitaryNewsDigest & { error?: string }>(
+        res,
+        "Không thể tải bảng tin quân sự từ nguồn báo chí lúc này. Vui lòng thử lại sau."
+      );
       if (!res.ok) {
         const rawErr = typeof data?.error === "string" ? data.error.trim() : "";
         const cleanErr =
@@ -211,7 +238,10 @@ export default function App() {
         }),
       });
 
-      const data = (await response.json()) as AnalyzeApiResponse & { error?: string };
+      const data = await readApiJson<AnalyzeApiResponse & { error?: string }>(
+        response,
+        "Không thể phân tích tài liệu hướng dẫn lúc này. Vui lòng thử lại sau."
+      );
       if (!response.ok) {
         throw new Error(data?.error || "Không thể phân tích tài liệu hướng dẫn.");
       }
