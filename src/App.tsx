@@ -4,6 +4,8 @@ import { A4Preview } from "./components/A4Preview";
 import { GuidanceUploader } from "./components/GuidanceUploader";
 import { HistoryView } from "./components/HistoryView";
 import { MilitaryNewsTab } from "./components/MilitaryNewsTab";
+import { OfflineIndicator } from "./components/OfflineIndicator";
+import { PWAInstallButton } from "./components/PWAInstallButton";
 import { QrPdfWorkspaceTab } from "./components/QrPdfWorkspaceTab";
 import { QrReaderView } from "./components/QrReaderView";
 import { UnitConfigPanel } from "./components/UnitConfigPanel";
@@ -536,15 +538,18 @@ export default function App() {
                   Điền thông tin đơn vị, tải ảnh hướng dẫn để tạo nhanh file Word chuẩn thể thức và chuyển PDF tạo mã QR trên ME-QR.com
                 </p>
               </div>
-              <div className="text-xs text-[#4A5B51] tabular-nums whitespace-nowrap">
-                <span>Đơn vị: </span>
-                <strong className="text-[#132E1F]">
-                  Tiểu đoàn {profile.battalion || "..."} · Đại đội {profile.company || "..."}
-                </strong>
-                <span aria-hidden="true"> · </span>
-                <span>
-                  Tháng {guidance.month}/{guidance.year}
-                </span>
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="text-xs text-[#4A5B51] tabular-nums whitespace-nowrap">
+                  <span>Đơn vị: </span>
+                  <strong className="text-[#132E1F]">
+                    Tiểu đoàn {profile.battalion || "..."} · Đại đội {profile.company || "..."}
+                  </strong>
+                  <span aria-hidden="true"> · </span>
+                  <span>
+                    Tháng {guidance.month}/{guidance.year}
+                  </span>
+                </div>
+                <PWAInstallButton variant="toolbar" />
               </div>
             </div>
 
@@ -622,10 +627,16 @@ export default function App() {
       </main>
 
       {/* Author Footer */}
-      <footer className="border-t border-[#153322]/10 bg-white/65 backdrop-blur-md py-4 px-4 sm:px-6 text-center text-xs text-[#4A5B51]">
+      <footer className="border-t border-[#153322]/10 bg-white/65 backdrop-blur-md py-4 px-4 sm:px-6 text-center text-xs text-[#4A5B51] space-y-1.5">
+        <div className="flex justify-center">
+          <PWAInstallButton variant="footer" />
+        </div>
         <p className="font-semibold text-[#132E1F]">Design By N.V.DO</p>
-        <p className="mt-0.5 tabular-nums">No Copyright 2026</p>
+        <p className="tabular-nums">No Copyright 2026</p>
       </footer>
+
+      {/* Offline Status Banner */}
+      <OfflineIndicator />
 
       {/* Glass Toast Feedback */}
       {toastMessage && (
